@@ -4,7 +4,7 @@ name: selfcheck
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     # Not for a commit that only adds answers. Proving Ground commits each accepted answer under
     # Proofs/ and has judged it already. A run for each such commit takes hosted machines that the
     # judge of answers needs: the organisation runs a fixed number of jobs at once, and on a busy
@@ -16,8 +16,7 @@ on:
   # By hand, from the Actions tab.
   workflow_dispatch:
   # Once a day, for the answers that came in since: this workflow judges every answer again each
-  # time, so more often would cost more than it finds. CHANGE THE MINUTE AND THE HOUR in your
-  # goal's copy, so that the goals do not all start together.
+  # time, so more often would cost more than it finds. The start is staggered among goals.
   schedule:
     - cron: "39 4 * * *"
 
