@@ -1,0 +1,7 @@
+title = "Are ordered partitions Sperner? The 33-element test and the general question"
+licence = "Apache-2.0"
+statements = "OrderHall.Statements"
+roots = ["all_orders", "order_33"]
+permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]
+may_import = ["OrderHall"]
+report_to = "https://mathoverflow.net/questions/515645"

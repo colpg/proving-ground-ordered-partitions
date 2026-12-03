@@ -1,0 +1,14 @@
+id = "all_orders"
+kind = "settle"
+theorem = "OrderHall.all_orders"
+statement = "OrderHall.all_orders.Statement"
+level = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "The original unbounded question. A part assignment is surjective; only consecutive blocks can be merged. Listed open on 2026-12-03. A finite verification is not a proof of this question. See the README for checks through 30 and the limitations of priority searches."
+[source]
+id = "Giovanni Rossi, MathOverflow 515645; sourced via Left to Solve mo-515645"
+address = "https://mathoverflow.net/questions/515645"
+open_checked = 2026-12-03
+in_words = "For every positive n, every antichain of ordered partitions of n labelled elements is no larger than some level by number of blocks."

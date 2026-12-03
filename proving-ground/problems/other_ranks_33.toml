@@ -1,0 +1,13 @@
+id = "other_ranks_33"
+kind = "settle"
+theorem = "OrderHall.other_ranks_33"
+statement = "OrderHall.other_ranks_33.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "The degree and weighted rules in the paper cover all these cases; import no unproved form of them. This is a formalization of published mathematics."
+[source]
+id = "Rossi, Theorem 1.1"
+address = "https://arxiv.org/abs/2611.34537"
+in_words = "Except for the step between 23 and 24 blocks, each adjacent pair on 33 elements admits an injection by a cover toward rank 24."

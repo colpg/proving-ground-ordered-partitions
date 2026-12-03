@@ -1,0 +1,14 @@
+name = "orderhall"
+defaultTargets = ["OrderHall"]
+
+[[lean_lib]]
+name = "OrderHall"
+[[lean_lib]]
+name = "Problems"
+globs = ["Problems.+"]
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]
+[[lean_lib]]
+name = "Cuts"
+globs = ["Cuts.+"]

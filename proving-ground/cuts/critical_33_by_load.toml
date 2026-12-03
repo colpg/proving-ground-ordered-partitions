@@ -1,0 +1,4 @@
+id = "critical_33_by_load"
+parent = "critical_33"
+children = ["load_33", "fractional_bridge"]
+theorem = "OrderHall.critical_33_by_load"

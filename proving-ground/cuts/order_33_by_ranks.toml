@@ -1,0 +1,4 @@
+id = "order_33_by_ranks"
+parent = "order_33"
+children = ["critical_33", "other_ranks_33", "chain_principle"]
+theorem = "OrderHall.order_33_by_ranks"

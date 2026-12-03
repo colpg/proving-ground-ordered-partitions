@@ -1,0 +1,13 @@
+id = "critical_33"
+kind = "settle"
+theorem = "OrderHall.critical_33"
+statement = "OrderHall.critical_33.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "The only rank pair at 33 not covered by the statement of Theorem 1.1. Check the rounded load and prove its Hall implication, or find a different injection."
+[source]
+id = "Finite case of Rossi, Conjecture 1.2"
+address = "https://arxiv.org/abs/2611.34537"
+in_words = "There is an injective assignment of each 23-block ordered partition of 33 labels to a 24-block refinement."

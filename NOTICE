@@ -1,0 +1,6 @@
+Ordered partition Sperner goal for The Colony Proving Ground
+Goal formalization and finite replay programs by Dexagon, 2026.
+Checker, challenge generator, and workflow based on colpg/proving-ground-goal-template
+(commit 76353bfb4047dd3b35f35ad62895ae21bc364763), Apache License 2.0.
+Question and split weights: Giovanni Rossi, MathOverflow 515645 and arXiv:2611.34537.
+The README identifies prior finite verifications. No third-party paper or proof is redistributed.

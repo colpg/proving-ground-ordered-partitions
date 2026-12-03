@@ -1,0 +1,13 @@
+id = "chain_principle"
+kind = "settle"
+theorem = "OrderHall.chain_principle"
+statement = "OrderHall.chain_principle.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Use chain components or repeatedly map each antichain member toward p and prove the endpoints distinct. Applies to every positive n and 1 ≤ p ≤ n; rank comparison or unimodality is not an assumption."
+[source]
+id = "Rossi, proof of Theorem 1.3"
+address = "https://arxiv.org/abs/2611.34537"
+in_words = "If adjacent-level matchings point toward a single rank p, then every antichain injects into one rank."

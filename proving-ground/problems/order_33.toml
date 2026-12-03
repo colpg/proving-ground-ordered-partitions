@@ -1,0 +1,13 @@
+id = "order_33"
+kind = "settle"
+theorem = "OrderHall.order_33"
+statement = "OrderHall.order_33.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Finite milestone, not the universal theorem. The research note gives numerical evidence and a paper route. Its two cuts do not assume any external theorem in the trusted base. Rank 24 is the peak."
+[source]
+id = "Explicit finite instance of Rossi's Sperner problem; see the 2026-12-03 research replay"
+address = "https://mathoverflow.net/questions/515645"
+in_words = "Every antichain of ordered partitions of 33 labelled elements injects into one level."

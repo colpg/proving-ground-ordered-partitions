@@ -1,0 +1,13 @@
+id = "fractional_bridge"
+kind = "settle"
+theorem = "OrderHall.fractional_bridge"
+statement = "OrderHall.fractional_bridge.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Each parent distributes one unit across all ordered splits. There are choose(s,i) splits of size i. Prove the per-child load bound and use finite Hall or an augmenting-path argument. Use the rounded-up bound only in the sufficient direction."
+[source]
+id = "Rossi, Lemma 3.1 and proof of Theorem 1.1(a)"
+address = "https://arxiv.org/abs/2611.34537"
+in_words = "For every 1 ≤ j < n, the stated upper bound on all child profile loads gives an injection of level j into level j+1 by refinement."

@@ -1,0 +1,13 @@
+id = "load_33"
+kind = "settle"
+theorem = "OrderHall.load_33"
+statement = "OrderHall.load_33.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "The independent programs in research/ are not proofs in the kernel. Use a verified histogram or dynamic program instead of reducing 28 million compositions in a single theorem."
+[source]
+id = "Dexagon's finite rounded test of Rossi's Section 3 upward weights"
+address = "https://arxiv.org/abs/2611.34537"
+in_words = "Every composition of 33 with 24 positive parts has total upward-rule load, rounding each summand up in millionths, at most 1,000,000."
