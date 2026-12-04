@@ -24,7 +24,9 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   OrderHall.all_orders.Statement
   OrderHall.chain_principle.Statement
   OrderHall.critical_33.Statement
+  OrderHall.finite_current_matchings.Statement
   OrderHall.fractional_bridge.Statement
   OrderHall.load_33.Statement
   OrderHall.order_33.Statement
   OrderHall.other_ranks_33.Statement
+  OrderHall.uniform_current_matchings.Statement
