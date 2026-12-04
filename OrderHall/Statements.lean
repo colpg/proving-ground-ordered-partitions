@@ -63,4 +63,16 @@ abbrev load_33.Statement := BoundedLoad 33 23
 abbrev fractional_bridge.Statement :=
   ∀ n j, 1 ≤ j → j < n → BoundedLoad n j → Up n j
 
+/-- Finite part of the proposed matching construction. The peak may depend
+on n but must work for every adjacent pair at that n. -/
+abbrev finite_current_matchings.Statement : Prop :=
+  ∀ n : Nat, 1 ≤ n → n ≤ 198 →
+    ∃ p, 1 ≤ p ∧ p ≤ n ∧ ∀ j, 1 ≤ j → j < n → Toward n p j
+
+/-- Infinite part: actual labelled, cover-respecting matchings for every
+adjacent pair, with a common peak at each order. -/
+abbrev uniform_current_matchings.Statement : Prop :=
+  ∀ n : Nat, 199 ≤ n →
+    ∃ p, 1 ≤ p ∧ p ≤ n ∧ ∀ j, 1 ≤ j → j < n → Toward n p j
+
 end OrderHall

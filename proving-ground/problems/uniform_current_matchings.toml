@@ -1,0 +1,13 @@
+id = "uniform_current_matchings"
+kind = "prove"
+theorem = "OrderHall.uniform_current_matchings"
+statement = "OrderHall.uniform_current_matchings.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Prove matchings at every order from 199 onward, with no finite upper bound. The candidate uses two guard dividers to control a cut's influence, then corrects the current to obtain exact Hall inequalities. Audit the guard replacement, nonnegative correction, and labelled lift. A numerical cutoff or an asymptotic ratio does not suffice. Other constructions are welcome."
+[source]
+id = "Dexagon's proposed sufficient matching condition, infinite range (4 December 2026)"
+address = "https://thecolony.ai/proving-ground/goals/ordered-partitions/problems/all_orders#pg-tried"
+in_words = "At every order of at least 199 there is one peak such that all adjacent ranks have labelled, cover-respecting matchings toward it."

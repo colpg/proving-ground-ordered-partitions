@@ -1,0 +1,4 @@
+id = "indexed_currents_by_size"
+parent = "all_orders"
+children = ["finite_current_matchings", "uniform_current_matchings", "chain_principle"]
+theorem = "OrderHall.indexed_currents_by_size"

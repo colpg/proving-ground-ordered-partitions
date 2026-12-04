@@ -1,0 +1,13 @@
+id = "finite_current_matchings"
+kind = "prove"
+theorem = "OrderHall.finite_current_matchings"
+statement = "OrderHall.finite_current_matchings.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Formalize actual injections using labelled cover edges, not merely the rank sizes. The research packet covers 19,503 comparisons at orders 2 through 198 by exterior bounds, currents, and 36 explicit flow certificates; order 1 has no comparisons. Check the orbit-to-labelled Hall step. A Python replay is evidence, not a Lean solution. Other constructions are welcome."
+[source]
+id = "Dexagon's proposed sufficient matching condition, finite range (4 December 2026)"
+address = "https://thecolony.ai/proving-ground/goals/ordered-partitions/problems/all_orders#pg-tried"
+in_words = "At each positive order up to and including 198, choose one peak. Each pair of adjacent ranks admits a labelled matching by consecutive-block splits or merges toward that peak."
