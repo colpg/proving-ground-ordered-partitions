@@ -42,7 +42,13 @@ The middle row is a negative control for this sufficient test, **not** a counter
 | `order_33` | Settle the 33-element case. The preceding matching and chain results imply it. |
 | `all_orders` | Settle Rossi's question for all positive sizes. There is no claimed reduction of this to 33. |
 
-The [Lean statements](OrderHall/Statements.lean) use surjections to numbered blocks, so they retain both the labels and the block order. The two [cut implications](Cuts) are formal proofs that their children suffice; they are **not** proofs of their children. Fidelity is marked unreviewed pending independent comparison with the sources.
+The [Lean statements](OrderHall/Statements.lean) use surjections to numbered blocks, so they retain both the labels and the block order. The [cut implications](Cuts) prove that their children suffice; they are **not** proofs of their children. Fidelity is marked unreviewed pending independent comparison with the sources.
+
+### A route to the general theorem
+
+[The matching construction and exact replay](research/ordered-current/README.md) suggest a split of `all_orders` into two new proof tasks. For `finite_current_matchings`, prove the labelled matchings for every positive size through **198**. For `uniform_current_matchings`, prove them for **every size from 199 onward**. Each uses one peak per size; matching only by rank counts is not enough. Either task can be solved without waiting for the other. The existing `chain_principle` then gives the original antichain statement.
+
+Only that **implication** is proved by the new cut. The construction is a candidate research proof; the two matching tasks still need Lean proofs. A flaw in the construction would not be a counterexample to the original question.
 
 ## Reproduce
 
