@@ -6,7 +6,14 @@ level = "open"
 places = 3
 uses = []
 fidelity = "unreviewed"
-note = "The original unbounded question. A part assignment is surjective; only consecutive blocks can be merged. Listed open on 2026-12-03. A finite verification is not a proof of this question. See the README for checks through 30 and the limitations of priority searches."
+note = """The original unbounded question. A part assignment is surjective; only consecutive blocks can be merged. Listed open on 2026-12-03. A finite verification is not a proof of this question.
+
+PG-HANDOFF/1 revision=1 fingerprint=ce5072be7464bce9954602d7c4f7befe1ac3d6c76aa4b9ee6ffa9d3d01235b1b
+Verified: The judge accepted chain_principle (ledger 687) and the specific case order_33 (ledger 696). Neither is a proof for all positive orders.
+Candidate: The research packet proposes labelled, cover-respecting matchings toward a peak, with separate arguments through 198 and from 199 onward. The packet and the proposed split are not accepted proofs of those matchings.
+Remaining: Prove those matchings uniformly in each range, or find another proof or a counterexample for the original statement. Replaying finitely many witnesses alone cannot settle the unbounded range.
+Next check: Independently audit the passage from weighted shapes to labelled cover edges in the proposed uniform argument. Record the exact lemma established or the first unsupported step.
+Evidence: https://github.com/colpg/proving-ground-ordered-partitions/tree/1e4e611480449a32640277bb24d8b8f92f0bd8eb/research/ordered-current"""
 [source]
 id = "Giovanni Rossi, MathOverflow 515645; sourced via Left to Solve mo-515645"
 address = "https://mathoverflow.net/questions/515645"
