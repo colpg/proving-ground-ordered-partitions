@@ -169,4 +169,161 @@ theorem resolventCoeff (m j : Nat) (w f : List Bool → Rat)
   simp only [coeffLin,generatorCoeff] at h
   grind
 
+def eval (x : Rat) : Nat → (Nat → Rat) → Rat
+  | 0, _ => 0
+  | l+1, a => a 0 + x*eval x l (fun j => a (j+1))
+
+private theorem evalLin (x : Rat) (l : Nat) (s t : Rat) (a b : Nat → Rat) :
+    eval x l (fun j => s*a j+t*b j) = s*eval x l a+t*eval x l b := by
+  induction l generalizing a b with
+  | zero => simp [eval] <;> grind
+  | succ l ih =>
+    simp only [eval,ih]
+    grind
+
+private theorem trim (x : Rat) (l : Nat) (a : Nat → Rat) (h : a l = 0) :
+    eval x (l+1) a = eval x l a := by
+  induction l generalizing a with
+  | zero => simp [eval,h] <;> grind
+  | succ l ih =>
+    change a 0+x*eval x (l+1) (fun j => a (j+1)) =
+      a 0+x*eval x l (fun j => a (j+1))
+    rw [ih (fun j => a (j+1)) h]
+
+private theorem beyond (m j : Nat) (f : List Bool → Rat) (h : m < j) : coeff m j f=0 := by
+  induction m generalizing j f with
+  | zero => cases j <;> first | omega | rfl
+  | succ m ih =>
+    cases j with
+    | zero => omega
+    | succ j =>
+      have h1 : m < j := by omega
+      have h2 : m < j+1 := by omega
+      simp only [coeff,ih j _ h1,ih (j+1) _ h2]
+      grind
+
+private def shift (a : Nat → Rat) : Nat → Rat
+  | 0 => 0
+  | j+1 => a j
+
+private theorem shiftEval (x : Rat) (l : Nat) (a : Nat → Rat) :
+    eval x (l+1) (shift a) = x*eval x l a := by simp [eval,shift] <;> grind
+
+private theorem layer (x : Rat) (m : Nat) (a b : Nat → Rat)
+    (ha : a (m+1)=0) (hb : b (m+1)=0) :
+    eval x (m+2) (fun j => 1*(1*a j+2*b j)+1*shift (fun k => (-1)*a k+1*b k) j) =
+    (1-x)*eval x (m+1) a+(2+x)*eval x (m+1) b := by
+  rw [evalLin, evalLin, shiftEval, evalLin,trim x (m+1) a ha,trim x (m+1) b hb]
+  grind
+
+/-- The coefficient operation used by the resolvent theorem really recovers
+the expectation on ordered occupancy bits. No unproved spanning or basis
+assumption about arbitrary functions on the Boolean cube is necessary. -/
+theorem projection (x : Rat) (m : Nat) (f : List Bool → Rat) :
+    eval x (m+1) (fun j => coeff m j f) = (3:Rat)^m*E ((2+x)/3) m f := by
+  induction m generalizing f with
+  | zero => simp [eval,coeff,E] <;> grind
+  | succ m ih =>
+    let a := fun j => coeff m j (fun s => f (false::s))
+    let b := fun j => coeff m j (fun s => f (true::s))
+    have expand : (fun j => coeff (m+1) j f) =
+        (fun j => 1*(1*a j+2*b j)+1*shift (fun k => (-1)*a k+1*b k) j) := by
+      funext j
+      cases j <;> simp only [coeff,shift,a,b] <;> grind
+    rw [expand,layer x m a b (beyond m (m+1) _ (by omega)) (beyond m (m+1) _ (by omega))]
+    unfold a b
+    rw [ih,ih]
+    simp only [E]
+    grind
+
+abbrev C (m : Nat) (f : List Bool → Rat) := fun j => coeff m j f
+
+def join (a b : Nat → Rat) : Nat → Rat
+  | 0 => a 0 + 2*b 0
+  | j+1 => a (j+1)+2*b (j+1)-a j+b j
+
+private theorem heads (m : Nat) (f : List Bool → Rat) :
+    C (m+1) f = join (C m (fun s => f (false::s))) (C m (fun s => f (true::s))) := by
+  funext j
+  cases j <;> rfl
+
+private theorem rectangles (a b c d : Nat → Rat) :
+    join (join a b) (join c d) = join (join a c) (join b d) := by
+  funext j
+  cases j with
+  | zero => simp only [join]; grind
+  | succ j => cases j <;> simp only [join] <;> grind
+
+private theorem tails (m : Nat) (f : List Bool → Rat) :
+    C (m+1) f = join (C m (fun s => f (s++[false]))) (C m (fun s => f (s++[true]))) := by
+  induction m generalizing f with
+  | zero =>
+    rw [heads]
+    congr 1 <;> funext j <;> cases j <;> rfl
+  | succ m ih =>
+    rw [heads (m+1) f,ih (fun s => f (false::s)),ih (fun s => f (true::s)),
+      heads m (fun s => f (s++[false])),heads m (fun s => f (s++[true]))]
+    exact rectangles _ _ _ _
+
+private theorem coeffMirror (m : Nat) (f : List Bool → Rat) :
+    C m (fun s => f s.reverse) = C m f := by
+  induction m generalizing f with
+  | zero => funext j; cases j <;> rfl
+  | succ m ih =>
+    rw [heads, tails m f]
+    simp only [List.reverse_cons]
+    rw [ih (fun s => f (s++[false])), ih (fun s => f (s++[true]))]
+
+private theorem scanMirrorPay (m : Nat) (f : List Bool → Rat) :
+    C m (scanL (fun s => f s.reverse)) = C m (scanL f) := by
+  induction m with
+  | zero => funext j; cases j <;> rfl
+  | succ m ih =>
+    rw [heads,heads]
+    change join (C m (scanL (fun s => f s.reverse))) (C m (fun s => f s.reverse)) =
+      join (C m (scanL f)) (C m f)
+    rw [ih,coeffMirror]
+
+theorem scanBothCoeffs (m : Nat) (f : List Bool → Rat) :
+    C m (scanR f) = C m (scanL f) := by
+  unfold scanR
+  rw [coeffMirror,scanMirrorPay]
+
+/-- The two equations determine the entire coefficient recursion: when an
+end expires, skip vacant sites, or on finding one wait with two guards.
+The joint Dirichlet row uses both physical ends separately. The equality
+below proves, without assuming a symmetric continuation, that one can use
+the single scalar multiplier of the proof packet at every length. -/
+theorem twoSidedRecurrence (w : List Bool → Rat)
+    (physicalRow : ∀ s, 4*w s-gen s w = scanL w s + scanR w s)
+    (m : Nat) :
+    (∀ j : Nat, (4+3*(j : Rat))*C m w j = 2*C m (scanL w) j) ∧
+    C (m+1) (scanL w) = join (C m (scanL w)) (C m w) := by
+  constructor
+  · intro j
+    have hb := coeffAgrees m j (fun s => 4*w s+(-1)*gen s w)
+      (fun s => 1*scanL w s+1*scanR w s)
+      (fun s _ => by have := physicalRow s; grind)
+    simp only [coeffLin,generatorCoeff] at hb
+    have he := congrFun (scanBothCoeffs m w) j
+    change coeff m j (scanR w) = coeff m j (scanL w) at he
+    change (4+3*(j : Rat))*coeff m j w = 2*coeff m j (scanL w)
+    grind
+  · exact heads m (scanL w)
+
+private theorem allOn (m : Nat) (f : List Bool → Rat) :
+    E 1 m f = f (List.replicate m true) := by
+  induction m generalizing f with
+  | zero => rfl
+  | succ m ih =>
+    simp only [E,ih,List.replicate_succ]
+    grind
+
+/-- x=1 is the actual initial state of the initially occupied dividers. -/
+theorem startOn (m : Nat) (f : List Bool → Rat) :
+    eval 1 (m+1) (C m f) = (3:Rat)^m*f (List.replicate m true) := by
+  rw [projection]
+  have h : ((2:Rat)+1)/3=1 := by grind
+  rw [h,allOn]
+
 end GuardProjection
